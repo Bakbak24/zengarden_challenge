@@ -4,16 +4,14 @@ Link van site: https://zengarden-challenge.vercel.app/
 
 ## Twee versies
 
-- **2024** staat in de root (`index.html` en `style.css`). Probeer zelf te zoeken waar de content (teksten) verstopt ligt bij de Notre-Dame. Tip: hover over de gargoyle-standbeeldjes 🦇 of de raampjes 🪟! Tussen de torens hangt nu een klok. Luid hem om naar de nieuwe versie te gaan.
+- **2024** staat in de root (`index.html` en `style.css`). Probeer zelf te zoeken waar de content (teksten) verstopt ligt bij de Notre-Dame. Tip: hover over de gargoyle-standbeeldjes 🦇 of de raampjes 🪟! Op een telefoon of tablet past alles op één scherm en tik je op een verlicht raam, een deur, het rozetraam of de gargoyle. Luid de klok om naar de nieuwe versie te gaan.
 - **2026** staat in `remastered/`. Je vliegt door het rozetraam naar binnen, loopt door de kerk en komt uit in een echte zentuin.
 
 Zengarden Guide Youtube Video: https://youtu.be/MOIYGfvfBwI?feature=shared
 
-## De regel van de challenge
+## Hoe het werkt
 
-Bij CSS Zen Garden mag je alleen de CSS veranderen. Daar houdt de versie van 2026 zich aan: `remastered/index.html` is byte voor byte de HTML van 2024 en er is geen JavaScript. De 3D-kerk, de wandeling en de knop terug zijn allemaal `remastered/style.css`.
-
-De wandeling gebruikt scroll-driven animations. Kan een browser dat niet, of staat "minder beweging" aan, dan krijg je dezelfde pagina zonder camerabeweging.
+De teksten van CSS Zen Garden zijn in beide versies gelijk gebleven. De kerk van 2026 wordt met WebGL op één canvas getekend (`remastered/walk.js`). Eerst was dat alleen CSS, maar de grote 3D-lagen waren te zwaar voor telefoons. Alle plaatjes zijn nu geladen voordat het eerste beeld verschijnt, en een langzaam toestel krijgt minder pixels in plaats van minder beelden per seconde. Zonder WebGL, of met "minder beweging" aan, zie je dezelfde pagina zonder wandeling.
 
 ## Lokaal draaien
 
@@ -21,4 +19,4 @@ Geen build nodig. Start een server in deze map, bijvoorbeeld `npx http-server`, 
 
 ## Onderdelen
 
-`remastered/art/` is getekend op basis van de originele SVG's. `bell.css` en `bell.js` zijn de klok op de oude pagina. Lettertypes: Old London en Grenze (OFL).
+`remastered/art/` is getekend op basis van de originele SVG's. `bell.css` en `bell.js` zijn de klok en de weergave op elk scherm van de oude pagina. Lettertypes: Old London en Grenze (OFL).

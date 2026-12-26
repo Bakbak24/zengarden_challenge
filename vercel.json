@@ -30,5 +30,16 @@
       "destination": "https://www.csszengarden.com/examples/:file*",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/(images|remastered/art|remastered/fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }

@@ -1,12 +1,10 @@
 @font-face {
     font-family: 'Old London';
-    src: url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/OldLondon.ttf') format('truetype'),
-        url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/OldLondonAlternate.ttf') format('truetype'),
-        url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/Olondon_.otf') format('opentype');
+    src: url('remastered/fonts/old-london.woff2') format('woff2');
 }
 
 body {
-    background: url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/zengarden-background.svg'), radial-gradient(circle at 50% 20%, #DADADA 0%, rgba(24, 24, 24, 0.78) 80%);
+    background: url('images/zengarden-background.svg'), radial-gradient(circle at 50% 20%, #DADADA 0%, rgba(24, 24, 24, 0.78) 80%);
     background-size: contain;
     background-repeat: no-repeat;
     background-position: top center;
@@ -38,7 +36,7 @@ header h2 {
     align-items: center;
     width: 223px;
     height: 402px;
-    background-image: url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/garg-normal-p.svg');
+    background-image: url('images/garg-normal-p.svg');
     background-size: contain;
     background-repeat: no-repeat;
     transition: all 0.3s;
@@ -267,7 +265,7 @@ footer {
 }
 
 .zen-validate-html {
-    background-image: url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/html.svg');
+    background-image: url('images/html.svg');
     background-size: contain;
     background-repeat: no-repeat;
     width: 30px;
@@ -275,7 +273,7 @@ footer {
 }
 
 .zen-validate-css {
-    background-image: url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/css.svg');
+    background-image: url('images/css.svg');
     background-size: contain;
     background-repeat: no-repeat;
     width: 30px;
@@ -283,7 +281,7 @@ footer {
 }
 
 .zen-license {
-    background-image: url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/cc.svg');
+    background-image: url('images/cc.svg');
     background-size: contain;
     background-repeat: no-repeat;
     width: 30px;
@@ -292,7 +290,7 @@ footer {
 }
 
 .zen-accessibility {
-    background-image: url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/invalid.svg');
+    background-image: url('images/invalid.svg');
     background-size: contain;
     background-repeat: no-repeat;
     width: 30px;
@@ -300,7 +298,7 @@ footer {
 }
 
 .zen-github {
-    background-image: url('https://raw.githubusercontent.com/Bakbak24/zengarder-gth-images/main/git.svg');
+    background-image: url('images/git.svg');
     background-size: contain;
     background-repeat: no-repeat;
     width: 30px;

@@ -1,6 +1,6 @@
 /*
     CSS Zen Garden: the 2026 design by Rayen Chebbai.
-    Same HTML as 2024, no script. Everything that moves here is this file.
+    Same page as 2024. The words are laid out here, the church is drawn by walk.js.
 
     You start outside, under the moon. Scrolling takes you through the rose window,
     down the nave and out of the far door, into the garden.
@@ -8,7 +8,7 @@
 
 @font-face {
     font-family: 'Old London';
-    src: url(fonts/old-london.ttf) format('truetype');
+    src: url(fonts/old-london.woff2) format('woff2');
     font-display: swap;
 }
 
@@ -30,8 +30,6 @@
     --lead: #83868F;
     --stone: #D2D1CD;
     --gold: #f0c674;
-    /* One unit of the building. The eye is 100 units away from the picture. */
-    --u: max(1vh, .58vw);
     --eye: 56vh;
     --wide: min(100vh * .84, 122vw);
     background: var(--night);
@@ -40,7 +38,6 @@
 
 @supports (height: 1lvh) {
     :root {
-        --u: max(1lvh, .58vw);
         --eye: 56lvh;
         --wide: min(100lvh * .84, 122vw);
     }
@@ -87,146 +84,40 @@ h3 {
 
 /* ------------------------------------------------------------ the building */
 
-/* Four groups that stand at the eye. Their own box is nothing, the pictures hang around it. */
-.extra1,
-.extra2,
-.extra3,
-.extra4,
-.extra5,
-.extra6 {
+/* Drawn by walk.js. Until it is ready there is only the night. */
+#church {
     position: fixed;
-    left: 50%;
-    top: var(--eye);
-    width: 0;
-    height: 0;
-    transform-style: preserve-3d;
-    pointer-events: none;
-    transform: perspective(calc(100 * var(--u))) translateZ(0);
-}
-
-[class^=extra]::before,
-[class^=extra]::after {
-    content: '';
-    position: absolute;
-    background: center / 100% 100% no-repeat;
-}
-
-/* The garden behind the far door, and the floor that leads there */
-.extra1 {
-    z-index: -9;
-}
-
-.extra1::before {
-    width: calc(280 * var(--u));
-    height: calc(240 * var(--u));
-    left: calc(-140 * var(--u));
-    top: calc(-120 * var(--u));
-    background:
-        url(art/garden.svg) center / calc(280 * var(--u)) calc(157.5 * var(--u)) no-repeat,
-        linear-gradient(#4a4657 50%, #aca29b 50%);
-    transform: translateZ(calc(-740 * var(--u)));
-}
-
-.extra1::after {
-    width: calc(68 * var(--u));
-    height: calc(730 * var(--u));
-    left: calc(-34 * var(--u));
-    top: calc(-365 * var(--u));
-    background: url(art/floor.svg) 0 0 / 100% calc(186 * var(--u));
-    transform: translateY(calc(40 * var(--u))) translateZ(calc(-273 * var(--u))) rotateX(90deg);
-}
-
-/* Both walls */
-.extra2 {
-    z-index: -8;
-}
-
-.extra2::before,
-.extra2::after {
-    width: calc(730 * var(--u));
-    height: calc(165 * var(--u));
-    left: calc(-365 * var(--u));
-    top: calc(-125 * var(--u));
-    background: url(art/wall.svg) calc(64 * var(--u)) 0 / calc(186 * var(--u)) 100%;
-    transform: translateX(calc(-34 * var(--u))) translateZ(calc(-273 * var(--u))) rotateY(90deg);
-}
-
-.extra2::after {
-    transform: translateX(calc(34 * var(--u))) translateZ(calc(-273 * var(--u))) rotateY(90deg);
-}
-
-/* Nine bays, three to a group */
-.extra3 { z-index: -7; --z: -482; }
-.extra4 { z-index: -6; --z: -296; }
-.extra5 { z-index: -5; --z: -110; }
-
-.extra3::before, .extra3::after,
-.extra4::before, .extra4::after,
-.extra5::before, .extra5::after {
-    width: calc(68 * var(--u));
-    height: calc(170 * var(--u));
-    left: calc(-34 * var(--u));
-    top: calc(-130 * var(--u));
-    background-image: url(art/bay1.svg);
-    transform: translateZ(calc((var(--z) - 62) * var(--u)));
-}
-
-.extra3::after,
-.extra4::after,
-.extra5::after {
-    background-image: url(art/bay2.svg);
-    transform: translateZ(calc(var(--z) * var(--u)));
-}
-
-/* Haze: what is far away is in the middle, so that is where it is light */
-body::after {
-    content: '';
-    position: fixed;
-    z-index: -4;
-    inset: 0;
-    pointer-events: none;
-    background:
-        radial-gradient(circle at 50% var(--eye), rgb(255 233 190 / .5), rgb(190 180 205 / .16) calc(16 * var(--u)), transparent calc(38 * var(--u))),
-        radial-gradient(circle at 50% var(--eye), transparent calc(45 * var(--u)), rgb(12 9 18 / .7) calc(120 * var(--u)));
-}
-
-/* Outside: night and moon, then the facade with the rose window at the eye */
-body::before {
-    content: '';
-    position: fixed;
-    z-index: -3;
-    inset: 0;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
     height: 100vh;
     height: 100lvh;
     pointer-events: none;
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+#church.ready {
+    opacity: 1;
+}
+
+/* No WebGL: the facade stands still on the first page */
+.still #church {
+    display: none;
+}
+
+.still body::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 100vh;
     background:
-        url(art/moon.svg) 50% calc(var(--eye) - var(--wide) * .74) / calc(var(--wide) * .98) auto no-repeat,
-        radial-gradient(circle at 50% calc(var(--eye) - var(--wide) * .25), #a9abc0, #595a70 calc(var(--wide) * .62), #24212f calc(var(--wide) * 1.25));
-}
-
-.extra6 {
-    z-index: -2;
-}
-
-.extra6::before {
-    width: var(--wide);
-    height: calc(var(--wide) * 1519 / 1280);
-    left: calc(var(--wide) * -638 / 1280);
-    top: calc(var(--wide) * -953 / 1280);
-    background:
-        url(art/gargoyle.svg) calc(100% * 550 / 1102) calc(100% * 508 / 1355) / calc(100% * 178 / 1280) auto no-repeat,
-        url(art/facade.svg) 0 0 / 100% 100% no-repeat;
-}
-
-.extra6::after {
-    --r: calc(var(--wide) * 216 / 1280);
-    width: var(--r);
-    height: var(--r);
-    left: calc(var(--r) / -2);
-    top: calc(var(--r) / -2);
-    border-radius: 50%;
-    background-image: url(art/rose.svg);
-    box-shadow: 0 0 calc(var(--r) * .5) rgb(120 150 255 / .55);
+        url(art/rose.webp) 50% calc(var(--eye) - var(--wide) * .0844) / calc(var(--wide) * .1688) auto no-repeat,
+        url(art/facade.webp) 50% calc(var(--eye) - var(--wide) * .745) / var(--wide) auto no-repeat,
+        url(art/moon.webp) 50% calc(var(--eye) - var(--wide) * .74) / calc(var(--wide) * .98) auto no-repeat,
+        linear-gradient(#595a70, var(--night));
 }
 
 /* ---------------------------------------------------------------- the words */
@@ -244,7 +135,7 @@ header {
 }
 
 header h1 {
-    font-size: min(13vw, 9rem);
+    font-size: min(13vw, 9rem, 20vh);
     color: #fff;
     text-shadow: 0 2px 24px var(--night);
 }
@@ -304,7 +195,7 @@ header::after {
     bottom: calc(100% - 1px);
     width: var(--panel);
     aspect-ratio: 100 / 88.6;
-    background: url(art/crown.svg) center / 100% 100%;
+    background: url(art/crown.webp) center / 100% 100%;
 }
 
 .main h3,
@@ -357,8 +248,9 @@ header::after {
     bottom: calc(100% - 14px);
     width: 92%;
     aspect-ratio: 226 / 200;
-    background: url(art/gargoyle-stone.svg) center / 100% 100%;
-    filter: drop-shadow(0 0 26px rgb(255 226 170 / .55));
+    background:
+        url(art/gargoyle-stone.webp) center / 100% 100%,
+        radial-gradient(closest-side, rgb(255 226 170 / .45), transparent);
 }
 
 /* Five candles at the door */
@@ -508,8 +400,6 @@ footer a:focus-visible::before {
     line-height: 1.2;
 }
 
-/* ---------------------------------------------------------------- the walk */
-
 @media (prefers-reduced-motion: no-preference) {
     footer a::before {
         animation: flicker 1.7s ease-in-out infinite alternate;
@@ -517,119 +407,26 @@ footer a:focus-visible::before {
 
     footer a:nth-child(2n)::before { animation-duration: 1.3s; }
     footer a:nth-child(3n)::before { animation-duration: 2.1s; }
-
-    @supports (animation-timeline: scroll()) {
-        .extra1,
-        .extra2,
-        .extra3,
-        .extra4,
-        .extra5 {
-            will-change: transform;
-            animation: walk linear both;
-            animation-timeline: scroll(root);
-            animation-range: 100vh calc(100% - 100vh);
-        }
-
-        .extra6 {
-            will-change: transform;
-            animation: enter linear both;
-            animation-timeline: scroll(root);
-            animation-range: 0 150vh;
-        }
-
-        .extra6::after {
-            animation: glass linear both;
-            animation-timeline: scroll(root);
-            animation-range: 118vh 146vh;
-        }
-
-        header {
-            animation: glass linear both;
-            animation-timeline: scroll(root);
-            animation-range: 8vh 62vh;
-        }
-
-        body::before {
-            animation: gone step-end both;
-            animation-timeline: scroll(root);
-            animation-range: 0 116vh;
-        }
-
-        body::after {
-            animation: dawn linear both;
-            animation-timeline: scroll(root);
-            animation-range: calc(100% - 330vh) calc(100% - 110vh);
-        }
-    }
-}
-
-/* On a phone the way back would lie on the texts: show it at the start and at the very end */
-@media (max-width: 1000px) {
-    .sidebar {
-        padding-bottom: 104px;
-    }
-
-    @supports (animation-timeline: scroll()) {
-        .next a {
-            animation: back step-end both;
-            animation-timeline: scroll(root);
-        }
-    }
-}
-
-@keyframes back {
-    0% { top: 14px; right: 14px; }
-    2% { visibility: hidden; }
-    99.7% { visibility: visible; top: calc(100vh - 62px); top: calc(100dvh - 62px); right: 16px; }
-    100% { visibility: visible; top: calc(100vh - 62px); top: calc(100dvh - 62px); right: 16px; }
-}
-
-/* No scroll-driven animation, or none wanted: the facade is simply the first page */
-@media (prefers-reduced-motion: reduce) {
-    body::before,
-    .extra6 {
-        position: absolute;
-    }
-
-    .summary {
-        margin-top: 100vh;
-    }
-}
-
-@supports not (animation-timeline: scroll()) {
-    body::before,
-    .extra6 {
-        position: absolute;
-    }
-
-    .summary {
-        margin-top: 100vh;
-    }
-}
-
-@keyframes walk {
-    from { transform: perspective(calc(100 * var(--u))) translateZ(0); }
-    to { transform: perspective(calc(100 * var(--u))) translateZ(calc(740 * var(--u))); }
-}
-
-@keyframes enter {
-    from { transform: perspective(calc(100 * var(--u))) translateZ(0); }
-    to { transform: perspective(calc(100 * var(--u))) translateZ(calc(98 * var(--u))); }
-}
-
-@keyframes glass {
-    to { opacity: 0; }
-}
-
-@keyframes gone {
-    to { visibility: hidden; }
-}
-
-@keyframes dawn {
-    to { opacity: 0; }
 }
 
 @keyframes flicker {
     from { transform: scaleY(1) rotate(-3deg); }
     to { transform: scaleY(1.12) rotate(3deg); }
+}
+
+/* On a phone the way back would lie on the texts: show it at the start and in the garden */
+@media (max-width: 1000px) {
+    .sidebar {
+        padding-bottom: 104px;
+    }
+
+    .inside .next a {
+        visibility: hidden;
+    }
+
+    .garden .next a {
+        visibility: visible;
+        top: auto;
+        bottom: 20px;
+    }
 }
