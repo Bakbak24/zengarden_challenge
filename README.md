@@ -4,7 +4,7 @@ Link van site: https://zengarden-challenge.vercel.app/
 
 ## Twee versies
 
-- **2024** staat in de root (`index.html` en `style.css`). Probeer zelf te zoeken waar de content (teksten) verstopt ligt bij de Notre-Dame. Tip: hover over de gargoyle-standbeeldjes 🦇 of de raampjes 🪟! Op een telefoon of tablet past alles op één scherm en tik je op een verlicht raam, een deur, het rozetraam of de gargoyle. Luid de klok om naar de nieuwe versie te gaan.
+- **2024** staat in de root (`index.html` en `style.css`). De teksten horen bij de verlichte ramen, de deuren en de gargoyle 🦇 van de Notre-Dame: klik of tik erop, en de tekst groeit uit zijn raam 🪟. Op een breed scherm staan alle teksten ook in een lijst naast de kathedraal. Luid de klok om naar de nieuwe versie te gaan.
 - **2026** staat in `remastered/`. Je vliegt door het rozetraam naar binnen, loopt door de kerk en komt uit in een echte zentuin.
 
 Zengarden Guide Youtube Video: https://youtu.be/MOIYGfvfBwI?feature=shared
