@@ -1,0 +1,171 @@
+/* The way from the 2024 design into the 2026 one. style.css is as it was. */
+@font-face {
+    font-family: 'Grenze';
+    src: url(remastered/fonts/grenze-latin-600-normal.woff2) format('woff2');
+    font-weight: 600;
+}
+
+/* bell.js puts this box exactly on the drawing of the cathedral */
+#belfry {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+}
+
+#lights {
+    position: absolute;
+    width: 100%;
+    fill: #f3c469;
+}
+
+#lights path {
+    opacity: 0;
+    transition: opacity .25s;
+}
+
+#bell {
+    position: absolute;
+    left: 49.92%;
+    top: 14.2%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 13.4%;
+    transform: translateX(-50%);
+}
+
+#bell > svg {
+    width: 76%;
+    overflow: visible;
+}
+
+#swing {
+    transform-origin: 60px 8px;
+    animation: hang 3.4s ease-in-out infinite alternate;
+}
+
+#ring {
+    margin-top: 12px;
+    padding: 11px 18px;
+    border: 0;
+    background: #322E3C;
+    color: #fff;
+    font: 600 20px/1.2 'Grenze', serif;
+    white-space: nowrap;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+#ring:hover {
+    background: #B31919;
+}
+
+#ring:active {
+    transform: translateY(2px);
+}
+
+#ring:focus-visible {
+    outline: 3px solid #B31919;
+    outline-offset: 3px;
+}
+
+.ringing #swing {
+    animation: toll 1.15s ease-in-out infinite;
+}
+
+.ringing #ring {
+    visibility: hidden;
+}
+
+#bell::before,
+#bell::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 60px;
+    height: 60px;
+    margin: -30px;
+    border: 3px solid #83868F;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.ringing #bell::before,
+.ringing #bell::after {
+    animation: sound 1.15s linear infinite;
+}
+
+.ringing #bell::after {
+    animation-delay: .3s;
+}
+
+@keyframes hang {
+    from { transform: rotate(-2deg); }
+    to { transform: rotate(2deg); }
+}
+
+@keyframes toll {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(27deg); }
+    75% { transform: rotate(-27deg); }
+}
+
+@keyframes sound {
+    from { transform: scale(1); opacity: .9; }
+    to { transform: scale(17); opacity: 0; }
+}
+
+#nightfall {
+    position: fixed;
+    z-index: 9;
+    inset: 0;
+    background: #14111b;
+    opacity: 0;
+    transition: opacity .75s;
+}
+
+/* Tablet: smaller, and clear of the title */
+@media (max-width: 1000px) {
+    #bell {
+        top: 19%;
+    }
+
+    #bell > svg {
+        width: 46%;
+    }
+
+    #ring {
+        margin-top: 8px;
+        padding: 9px 10px;
+        font-size: 15px;
+    }
+}
+
+/* Phone: the bell hangs under the drawing, where there is room */
+@media (max-width: 700px) {
+    html {
+        overflow-x: hidden;
+    }
+
+    #bell {
+        top: calc(100% + 26px);
+        width: 220px;
+    }
+
+    #bell > svg {
+        width: 84px;
+    }
+
+    #ring {
+        margin-top: 12px;
+        padding: 12px 20px;
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #swing {
+        animation: none;
+    }
+}

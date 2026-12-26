@@ -1,0 +1,34 @@
+{
+  "redirects": [
+    {
+      "source": "/214/page1",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:id(\\d+)",
+      "destination": "https://www.csszengarden.com/:id/",
+      "permanent": false
+    },
+    {
+      "source": "/:id(\\d+)/",
+      "destination": "https://www.csszengarden.com/:id/",
+      "permanent": false
+    },
+    {
+      "source": "/pages/:path*",
+      "destination": "https://www.csszengarden.com/pages/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/pages/:path*/",
+      "destination": "https://www.csszengarden.com/pages/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/examples/:file*",
+      "destination": "https://www.csszengarden.com/examples/:file*",
+      "permanent": false
+    }
+  ]
+}
